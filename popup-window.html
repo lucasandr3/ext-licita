@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Licita IA - Sistema de Análise de Editais</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup/popup-window.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span class="logo-icon material-icons">description</span>
+          <span class="logo-text">Licita IA</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" id="nav-dashboard" data-view="dashboard">
+          <span class="nav-icon material-icons">dashboard</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-oportunidades" data-view="oportunidades">
+          <span class="nav-icon material-icons">search</span>
+          <span class="nav-label">Oportunidades</span>
+        </a>
+        <a href="#" class="nav-item active" id="nav-novo" data-view="upload">
+          <span class="nav-icon material-icons">add_circle</span>
+          <span class="nav-label">Novo Edital</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-editais" data-view="list">
+          <span class="nav-icon material-icons">folder_open</span>
+          <span class="nav-label">Editais</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-autofill" data-view="autofill">
+          <span class="nav-icon material-icons">auto_fix_high</span>
+          <span class="nav-label">Autopreenchimento</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-prices" data-view="prices">
+          <span class="nav-icon material-icons">compare_arrows</span>
+          <span class="nav-label">Comparador de Preços</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-config" data-view="config">
+          <span class="nav-icon material-icons">settings</span>
+          <span class="nav-label">Configurações</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <span class="user-icon material-icons">account_circle</span>
+          <div class="user-details">
+            <span class="user-name" id="user-name">Usuário</span>
+            <span class="user-plan" id="user-plan">Freemium</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <h1 class="page-title" id="page-title">Novo Edital</h1>
+        </div>
+        <div class="top-bar-right">
+          <button class="icon-btn" id="color-picker-btn" title="Escolher cor do tema">
+            <span class="material-icons">palette</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle" title="Alternar tema">
+            <span id="theme-icon" class="material-icons">dark_mode</span>
+          </button>
+        </div>
+      </header>
+      
+      <!-- Content Area -->
+      <div class="content-area">
+        <!-- Dashboard View -->
+        <section class="view-section" id="dashboard-view" style="display: none;">
+          <div class="dashboard-grid">
+            <div class="stat-card">
+              <div class="stat-icon material-icons">description</div>
+              <div class="stat-info">
+                <span class="stat-label">Total de Editais</span>
+                <span class="stat-value" id="stat-total">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon material-icons">schedule</div>
+              <div class="stat-info">
+                <span class="stat-label">Prazos Próximos</span>
+                <span class="stat-value" id="stat-prazos">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon material-icons">warning</div>
+              <div class="stat-info">
+                <span class="stat-label">Alertas de Risco</span>
+                <span class="stat-value" id="stat-riscos">0</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dashboard-content">
+            <h2 class="section-heading">Atividades Recentes</h2>
+            <div id="recent-activities" class="activities-list">
+              <p class="empty-state">Nenhuma atividade recente</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Oportunidades View -->
+        <section class="view-section" id="oportunidades-view" style="display: none;">
+          <div class="oportunidades-container">
+            <!-- Formulário de Busca -->
+            <div class="oportunidades-search-card">
+              <h2 class="oportunidades-title">
+                <span class="material-icons">search</span>
+                Buscar Oportunidades no PNCP
+              </h2>
+              
+              <form id="oportunidades-search-form" class="oportunidades-search-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="oportunidades-data-inicial">Data Inicial:</label>
+                    <input 
+                      type="date" 
+                      id="oportunidades-data-inicial" 
+                      required
+                    >
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="oportunidades-data-final">Data Final:</label>
+                    <input 
+                      type="date" 
+                      id="oportunidades-data-final" 
+                      required
+                    >
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="oportunidades-modalidade">Modalidade:</label>
+                    <select id="oportunidades-modalidade" required>
+                      <option value="">Selecione...</option>
+                      <option value="6">Pregão Eletrônico</option>
+                      <option value="7">Pregão Presencial</option>
+                      <option value="8">Dispensa</option>
+                      <option value="9">Inexigibilidade</option>
+                      <option value="4">Concorrência Eletrônica</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="oportunidades-uf">UF:</label>
+                    <select id="oportunidades-uf">
+                      <option value="">Todas</option>
+                      <option value="AC">AC</option>
+                      <option value="AL">AL</option>
+                      <option value="AP">AP</option>
+                      <option value="AM">AM</option>
+                      <option value="BA">BA</option>
+                      <option value="CE">CE</option>
+                      <option value="DF">DF</option>
+                      <option value="ES">ES</option>
+                      <option value="GO">GO</option>
+                      <option value="MA">MA</option>
+                      <option value="MT">MT</option>
+                      <option value="MS">MS</option>
+                      <option value="MG">MG</option>
+                      <option value="PA">PA</option>
+                      <option value="PB">PB</option>
+                      <option value="PR">PR</option>
+                      <option value="PE">PE</option>
+                      <option value="PI">PI</option>
+                      <option value="RJ">RJ</option>
+                      <option value="RN">RN</option>
+                      <option value="RS">RS</option>
+                      <option value="RO">RO</option>
+                      <option value="RR">RR</option>
+                      <option value="SC">SC</option>
+                      <option value="SP">SP</option>
+                      <option value="SE">SE</option>
+                      <option value="TO">TO</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="oportunidades-municipio">Município:</label>
+                    <select id="oportunidades-municipio" disabled>
+                      <option value="">Selecione uma UF primeiro</option>
+                    </select>
+                    <div class="help-text">Selecione a UF para carregar municípios</div>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="oportunidades-cnpj">CNPJ:</label>
+                    <input 
+                      type="text" 
+                      id="oportunidades-cnpj" 
+                      placeholder="00.000.000/0000-00"
+                      maxlength="18"
+                    >
+                    <div class="help-text">CNPJ do órgão (opcional)</div>
+                  </div>
+                </div>
+                
+                <div class="form-actions">
+                  <button type="button" class="btn btn-outline" id="oportunidades-advanced-filters-btn">
+                    <span class="material-icons">tune</span>
+                    Filtros Avançados
+                  </button>
+                  <button type="submit" class="btn btn-primary" id="oportunidades-search-btn">
+                    <span class="material-icons">search</span>
+                    Buscar Oportunidades
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="oportunidades-reset-btn">
+                    <span class="material-icons">refresh</span>
+                    Limpar Filtros
+                  </button>
+                </div>
+              </form>
+            </div>
+            
+            <!-- Drawer de Filtros Avançados -->
+            <div class="filters-drawer" id="filters-drawer">
+              <div class="drawer-overlay" id="drawer-overlay"></div>
+              <div class="drawer-content">
+                <div class="drawer-header">
+                  <h3 class="drawer-title">
+                    <span class="material-icons">tune</span>
+                    Filtros Avançados
+                  </h3>
+                  <button type="button" class="drawer-close" id="drawer-close">
+                    <span class="material-icons">close</span>
+                  </button>
+                </div>
+                
+                <div class="drawer-body">
+                  <form id="advanced-filters-form">
+                    <!-- Modo de Disputa -->
+                    <div class="form-group">
+                      <label for="oportunidades-modo-disputa">Modo de Disputa:</label>
+                      <select id="oportunidades-modo-disputa">
+                        <option value="">Todos</option>
+                        <option value="1">Aberto</option>
+                        <option value="2">Fechado</option>
+                        <option value="3">Aberto-Fechado</option>
+                      </select>
+                      <div class="help-text">Tipo de disputa da licitação</div>
+                    </div>
+                    
+                    <!-- Unidade Administrativa -->
+                    <div class="form-group">
+                      <label for="oportunidades-unidade-administrativa">Código Unidade Administrativa:</label>
+                      <input 
+                        type="text" 
+                        id="oportunidades-unidade-administrativa" 
+                        placeholder="Ex: 194035"
+                      >
+                      <div class="help-text">Código da unidade administrativa do órgão</div>
+                    </div>
+                    
+                    <!-- ID Usuário -->
+                    <div class="form-group">
+                      <label for="oportunidades-id-usuario">ID Usuário (Sistema Publicador):</label>
+                      <input 
+                        type="number" 
+                        id="oportunidades-id-usuario" 
+                        placeholder="Ex: 3"
+                        min="1"
+                      >
+                      <div class="help-text">ID do usuário responsável pela publicação</div>
+                    </div>
+                    
+                    <!-- Tamanho da Página -->
+                    <div class="form-group">
+                      <label for="oportunidades-tamanho-pagina">Resultados por Página:</label>
+                      <input 
+                        type="number" 
+                        id="oportunidades-tamanho-pagina" 
+                        placeholder="50"
+                        min="1"
+                        max="500"
+                        value="50"
+                      >
+                      <div class="help-text">Máximo: 500 resultados por página</div>
+                    </div>
+                  </form>
+                </div>
+                
+                <div class="drawer-footer">
+                  <button type="button" class="btn btn-secondary" id="drawer-clear-btn">
+                    <span class="material-icons">clear</span>
+                    Limpar Avançados
+                  </button>
+                  <button type="button" class="btn btn-primary" id="drawer-apply-btn">
+                    <span class="material-icons">check</span>
+                    Aplicar Filtros
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Resultados -->
+            <div class="oportunidades-results" id="oportunidades-results" style="display: none;">
+              <div class="results-header">
+                <h3 class="results-title">
+                  <span class="material-icons">assessment</span>
+                  Resultados da Busca
+                </h3>
+                <div class="results-stats" id="oportunidades-stats"></div>
+              </div>
+              
+              <!-- Grid de Cards -->
+              <div class="oportunidades-grid" id="oportunidades-grid"></div>
+              
+              <!-- Botão Carregar Mais -->
+              <div class="load-more-container" id="load-more-container" style="display: none;">
+                <button class="btn btn-outline" id="load-more-btn">
+                  <span class="material-icons">expand_more</span>
+                  Carregar Mais
+                </button>
+              </div>
+            </div>
+            
+            <!-- Estado Vazio -->
+            <div class="empty-oportunidades-state" id="empty-oportunidades-state">
+              <span class="material-icons empty-icon">search_off</span>
+              <h3>Buscar Oportunidades</h3>
+              <p>Preencha os filtros acima para buscar processos/licitações no PNCP</p>
+            </div>
+            
+            <!-- Estado de Loading -->
+            <div class="loading-oportunidades-state" id="loading-oportunidades-state" style="display: none;">
+              <div class="spinner"></div>
+              <p>Buscando oportunidades...</p>
+            </div>
+            
+            <!-- Estado de Erro -->
+            <div class="error-oportunidades-state" id="error-oportunidades-state" style="display: none;">
+              <span class="material-icons error-icon">error_outline</span>
+              <h3>Erro ao buscar oportunidades</h3>
+              <p id="error-oportunidades-message"></p>
+              <button class="btn btn-primary" id="retry-oportunidades-btn">
+                <span class="material-icons">refresh</span>
+                Tentar Novamente
+              </button>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Upload View -->
+        <section class="view-section active" id="upload-view">
+          <div class="upload-container">
+            <div class="upload-area" id="upload-area">
+              <div class="upload-icon material-icons">cloud_upload</div>
+              <h3>Enviar Edital para Análise</h3>
+              <p>Arraste e solte o arquivo PDF ou Word aqui</p>
+              <button class="btn btn-primary" id="upload-btn">
+                <span class="btn-icon material-icons">folder_open</span>
+                Selecionar Arquivo
+              </button>
+              <input type="file" id="file-input" accept=".pdf,.docx,.doc" style="display: none;">
+              <p class="upload-hint">Formatos suportados: PDF, DOCX, DOC</p>
+            </div>
+          </div>
+          
+          <!-- Results Section -->
+          <div class="results-container" id="results-container" style="display: none;">
+            <div class="results-header">
+              <h2>Análise do Edital</h2>
+              <button class="btn btn-sm btn-outline" id="back-to-upload">
+                <span class="material-icons">arrow_back</span> Voltar
+              </button>
+            </div>
+            
+            <div class="results-grid">
+              <div class="result-card">
+                <h3 class="result-card-title">Resumo Executivo</h3>
+                <div class="result-card-content" id="resumo-text">Carregando...</div>
+              </div>
+              
+              <div class="result-card" id="documentos-card" style="display: none;">
+                <h3 class="result-card-title">Documentos Exigidos</h3>
+                <div class="result-list" id="documentos-list"></div>
+              </div>
+              
+              <div class="result-card" id="prazos-card" style="display: none;">
+                <h3 class="result-card-title">Prazos Importantes</h3>
+                <div class="result-list" id="prazos-list"></div>
+              </div>
+              
+              <div class="result-card" id="alertas-card" style="display: none;">
+                <h3 class="result-card-title">Alertas de Risco</h3>
+                <div class="result-list" id="alertas-list"></div>
+              </div>
+            </div>
+            
+            <!-- Question Section -->
+            <div class="question-container" id="question-container">
+              <h3 class="question-title">Faça uma Pergunta</h3>
+              <div class="question-form">
+                <textarea 
+                  id="question-input" 
+                  class="question-textarea" 
+                  placeholder="Ex: Quais documentos são necessários? Qual o prazo de entrega?"
+                  rows="3"
+                ></textarea>
+                <button class="btn btn-primary" id="ask-btn">
+                  <span class="btn-icon material-icons">help_outline</span>
+                  Perguntar
+                </button>
+              </div>
+              <div class="answer-box" id="answer-box" style="display: none;">
+                <div class="answer-label">Resposta:</div>
+                <div class="answer-content" id="answer-content"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Editais List View -->
+        <section class="view-section" id="list-view" style="display: none;">
+          <div class="list-controls">
+            <div class="search-box">
+              <span class="search-icon material-icons">search</span>
+              <input type="text" id="search-input" placeholder="Buscar editais..." class="search-input">
+            </div>
+            <div class="filter-controls">
+              <select id="filter-modalidade" class="filter-select">
+                <option value="">Todas Modalidades</option>
+                <option value="pregao">Pregão</option>
+                <option value="concorrencia">Concorrência</option>
+                <option value="tomada">Tomada de Preços</option>
+                <option value="convite">Convite</option>
+              </select>
+              <select id="filter-status" class="filter-select">
+                <option value="">Todos Status</option>
+                <option value="ativo">Ativos</option>
+                <option value="proximo">Prazo Próximo</option>
+                <option value="encerrado">Encerrados</option>
+              </select>
+              <select id="sort-by" class="filter-select">
+                <option value="data-desc">Mais Recentes</option>
+                <option value="data-asc">Mais Antigos</option>
+                <option value="prazo-asc">Prazo (Próximo)</option>
+                <option value="valor-desc">Valor (Maior)</option>
+                <option value="valor-asc">Valor (Menor)</option>
+              </select>
+              <button class="btn btn-sm btn-secondary" id="refresh-list-btn">
+                <span class="material-icons">refresh</span> Atualizar
+              </button>
+            </div>
+          </div>
+          
+          <div class="editais-grid" id="editais-grid">
+            <div class="loading-state">Carregando editais...</div>
+          </div>
+        </section>
+        
+        <!-- Autofill View -->
+        <section class="view-section" id="autofill-view" style="display: none;">
+          <div class="config-container">
+            <!-- Dados da Empresa -->
+            <div class="config-card">
+              <h2 class="config-title">
+                <span class="material-icons">business</span>
+                Dados da Empresa
+              </h2>
+              <p class="config-subtitle">Configure os dados da sua empresa para autopreenchimento automático de formulários</p>
+              
+              <form id="company-form-autofill">
+                <h3 class="section-subtitle">Informações Básicas</h3>
+                
+                <div class="form-group">
+                  <label for="cnpj-autofill">CNPJ:</label>
+                  <input type="text" id="cnpj-autofill" name="cnpj" placeholder="00.000.000/0000-00" maxlength="18">
+                  <div class="help-text">CNPJ da empresa (será formatado automaticamente)</div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="razao-social-autofill">Razão Social:</label>
+                  <input type="text" id="razao-social-autofill" name="razaoSocial" placeholder="Empresa Exemplo LTDA">
+                </div>
+                
+                <div class="form-group">
+                  <label for="nome-fantasia-autofill">Nome Fantasia:</label>
+                  <input type="text" id="nome-fantasia-autofill" name="nomeFantasia" placeholder="Exemplo">
+                </div>
+                
+                <h3 class="section-subtitle">
+                  <span class="material-icons">place</span>
+                  Endereço
+                </h3>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="logradouro-autofill">Logradouro:</label>
+                    <input type="text" id="logradouro-autofill" name="logradouro" placeholder="Rua Exemplo">
+                  </div>
+                  <div class="form-group">
+                    <label for="numero-autofill">Número:</label>
+                    <input type="text" id="numero-autofill" name="numero" placeholder="123">
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="complemento-autofill">Complemento:</label>
+                  <input type="text" id="complemento-autofill" name="complemento" placeholder="Sala 45">
+                </div>
+                
+                <div class="form-group">
+                  <label for="bairro-autofill">Bairro:</label>
+                  <input type="text" id="bairro-autofill" name="bairro" placeholder="Centro">
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="cidade-autofill">Cidade:</label>
+                    <input type="text" id="cidade-autofill" name="cidade" placeholder="São Paulo">
+                  </div>
+                  <div class="form-group">
+                    <label for="uf-autofill">UF:</label>
+                    <select id="uf-autofill" name="uf">
+                      <option value="">Selecione</option>
+                      <option value="AC">AC</option>
+                      <option value="AL">AL</option>
+                      <option value="AP">AP</option>
+                      <option value="AM">AM</option>
+                      <option value="BA">BA</option>
+                      <option value="CE">CE</option>
+                      <option value="DF">DF</option>
+                      <option value="ES">ES</option>
+                      <option value="GO">GO</option>
+                      <option value="MA">MA</option>
+                      <option value="MT">MT</option>
+                      <option value="MS">MS</option>
+                      <option value="MG">MG</option>
+                      <option value="PA">PA</option>
+                      <option value="PB">PB</option>
+                      <option value="PR">PR</option>
+                      <option value="PE">PE</option>
+                      <option value="PI">PI</option>
+                      <option value="RJ">RJ</option>
+                      <option value="RN">RN</option>
+                      <option value="RS">RS</option>
+                      <option value="RO">RO</option>
+                      <option value="RR">RR</option>
+                      <option value="SC">SC</option>
+                      <option value="SP">SP</option>
+                      <option value="SE">SE</option>
+                      <option value="TO">TO</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="cep-autofill">CEP:</label>
+                  <input type="text" id="cep-autofill" name="cep" placeholder="00000-000" maxlength="9">
+                  <div class="help-text">CEP (será formatado automaticamente)</div>
+                </div>
+                
+                <h3 class="section-subtitle">
+                  <span class="material-icons">person</span>
+                  Responsável Legal
+                </h3>
+                
+                <div class="form-group">
+                  <label for="responsavel-nome-autofill">Nome:</label>
+                  <input type="text" id="responsavel-nome-autofill" name="responsavelNome" placeholder="João Silva">
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="responsavel-cpf-autofill">CPF:</label>
+                    <input type="text" id="responsavel-cpf-autofill" name="responsavelCpf" placeholder="000.000.000-00" maxlength="14">
+                    <div class="help-text">CPF (será formatado automaticamente)</div>
+                  </div>
+                  <div class="form-group">
+                    <label for="responsavel-cargo-autofill">Cargo:</label>
+                    <input type="text" id="responsavel-cargo-autofill" name="responsavelCargo" placeholder="Diretor">
+                  </div>
+                </div>
+                
+                <h3 class="section-subtitle">
+                  <span class="material-icons">contact_mail</span>
+                  Contato
+                </h3>
+                
+                <div class="form-group">
+                  <label for="email-autofill">Email:</label>
+                  <input type="email" id="email-autofill" name="email" placeholder="contato@exemplo.com">
+                </div>
+                
+                <div class="form-group">
+                  <label for="telefone-autofill">Telefone:</label>
+                  <input type="tel" id="telefone-autofill" name="telefone" placeholder="(00) 00000-0000" maxlength="15">
+                  <div class="help-text">Telefone (será formatado automaticamente)</div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                  <span class="material-icons">save</span>
+                  Salvar Dados da Empresa
+                </button>
+                
+                <div class="success-message" id="company-success-message-autofill">
+                  <span class="material-icons">check_circle</span>
+                  Dados salvos com sucesso!
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Prices Comparator View -->
+        <section class="view-section" id="prices-view" style="display: none;">
+          <div class="prices-container">
+            <!-- Aviso sobre PNCP -->
+            <div class="pncp-warning">
+              <div class="warning-content">
+                <span class="material-icons warning-icon">info</span>
+                <div class="warning-text">
+                  <strong>Fonte dos Dados:</strong> Os preços exibidos são provenientes de processos homologados disponíveis no Portal Nacional de Contratações Públicas (PNCP). Estes valores servem como referência para análise comparativa.
+                </div>
+              </div>
+            </div>
+            
+            <!-- Formulário de Busca -->
+            <div class="prices-search-card">
+              <h2 class="prices-title">
+                <span class="material-icons">search</span>
+                Buscar Preços de Referência
+              </h2>
+              
+              <form id="prices-search-form" class="prices-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="price-item-description">Descrição do Item:</label>
+                    <input 
+                      type="text" 
+                      id="price-item-description" 
+                      placeholder="Ex: Insulina NPH 100 UI/mL"
+                      required
+                    >
+                    <div class="help-text">Descreva o item ou produto que deseja pesquisar</div>
+                  </div>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="price-unidade">Unidade de Medida:</label>
+                    <select id="price-unidade">
+                      <option value="">Todas</option>
+                      <option value="UN">Unidade (UN)</option>
+                      <option value="FR">Frasco (FR)</option>
+                      <option value="CX">Caixa (CX)</option>
+                      <option value="KG">Quilograma (KG)</option>
+                      <option value="L">Litro (L)</option>
+                      <option value="M">Metro (M)</option>
+                      <option value="M2">Metro Quadrado (M²)</option>
+                      <option value="M3">Metro Cúbico (M³)</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="price-regiao">Região:</label>
+                    <select id="price-regiao">
+                      <option value="">Todas</option>
+                      <option value="Norte">Norte</option>
+                      <option value="Nordeste">Nordeste</option>
+                      <option value="Centro-Oeste">Centro-Oeste</option>
+                      <option value="Sudeste">Sudeste</option>
+                      <option value="Sul">Sul</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="price-periodo">Período:</label>
+                    <select id="price-periodo">
+                      <option value="6">Últimos 6 meses</option>
+                      <option value="12">Últimos 12 meses</option>
+                      <option value="24">Últimos 24 meses</option>
+                      <option value="36">Últimos 36 meses</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="search-prices-btn">
+                  <span class="material-icons">search</span>
+                  Buscar Preços
+                </button>
+              </form>
+            </div>
+            
+            <!-- Resultados -->
+            <div class="prices-results" id="prices-results" style="display: none;">
+              <div class="results-header">
+                <h3 class="results-title">
+                  <span class="material-icons">assessment</span>
+                  Resultados da Busca
+                </h3>
+                <div class="results-stats" id="results-stats"></div>
+              </div>
+              
+              <!-- Estatísticas Resumidas -->
+              <div class="price-stats-grid" id="price-stats-grid"></div>
+              
+              <!-- Tabela de Preços -->
+              <div class="prices-table-container">
+                <table class="prices-table" id="prices-table">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Unidade</th>
+                      <th>Valor Unitário</th>
+                      <th>Quantidade</th>
+                      <th>Valor Total</th>
+                      <th>Órgão</th>
+                      <th>Data Homologação</th>
+                      <th>Região</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prices-table-body">
+                  </tbody>
+                </table>
+              </div>
+              
+              <!-- Gráfico de Comparação -->
+              <div class="price-chart-container" id="price-chart-container" style="display: none;">
+                <h4 class="chart-title">Gráfico Comparativo</h4>
+                <div class="chart-placeholder" id="price-chart">
+                  <span class="material-icons">bar_chart</span>
+                  <p>Gráfico será exibido aqui</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Estado Vazio -->
+            <div class="empty-prices-state" id="empty-prices-state">
+              <span class="material-icons empty-icon">price_check</span>
+              <h3>Comparador de Preços</h3>
+              <p>Pesquise por itens para comparar preços de processos homologados no PNCP</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Config View -->
+        <section class="view-section" id="config-view" style="display: none;">
+          <div class="config-container">
+            <!-- Licença -->
+            <div class="config-card" id="license-form-card">
+              <h2 class="config-title">
+                <span class="material-icons">vpn_key</span>
+                Chave de Licença
+              </h2>
+              <form id="license-form">
+                <div class="form-group">
+                  <label for="license-key">Chave de Licença:</label>
+                  <input type="text" id="license-key" placeholder="Digite sua chave de licença" required>
+                  <div class="help-text">
+                    Digite a chave de licença fornecida para ativar a extensão.
+                  </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                  <span class="material-icons">save</span>
+                  Ativar Licença
+                </button>
+                
+                <div class="success-message" id="license-success-message">
+                  <span class="material-icons">check_circle</span>
+                  Licença ativada com sucesso!
+                </div>
+                
+                <div class="error-message" id="license-error-message">
+                  <span class="material-icons">error</span>
+                  Chave de licença inválida.
+                </div>
+              </form>
+            </div>
+            
+            <!-- Status da Licença -->
+            <div class="config-card">
+              <h2 class="config-title">
+                <span class="material-icons">info</span>
+                Status da Licença
+              </h2>
+              <div id="license-status-info" class="status-info">
+                <p><strong>Status:</strong> <span id="license-status-config">Verificando...</span></p>
+                <p><strong>Válida até:</strong> <span id="license-expires-config">-</span></p>
+              </div>
+            </div>
+            
+            <!-- Personalização -->
+            <div class="config-card">
+              <h2 class="config-title">
+                <span class="material-icons">palette</span>
+                Personalização
+              </h2>
+              
+              <div class="personalization-section">
+                <div class="form-group">
+                  <label>Cor do Tema:</label>
+                  <div class="help-text" style="margin-bottom: 12px;">
+                    Escolha a cor principal do tema da extensão
+                  </div>
+                  <div class="color-preview-grid" id="color-preview-grid">
+                    <!-- Cores serão inseridas via JavaScript -->
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label>Modo de Tema:</label>
+                  <div class="theme-toggle-section">
+                    <button class="theme-option" id="theme-light-btn" data-theme="light">
+                      <span class="material-icons">light_mode</span>
+                      <span>Claro</span>
+                    </button>
+                    <button class="theme-option" id="theme-dark-btn" data-theme="dark">
+                      <span class="material-icons">dark_mode</span>
+                      <span>Escuro</span>
+                    </button>
+                    <button class="theme-option" id="theme-auto-btn" data-theme="auto">
+                      <span class="material-icons">brightness_auto</span>
+                      <span>Automático</span>
+                    </button>
+                  </div>
+                </div>
+                
+                <button class="btn btn-secondary" id="reset-personalization-btn">
+                  <span class="material-icons">restore</span>
+                  Restaurar Padrão
+                </button>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+      </div>
+      
+      <!-- Status Toast -->
+      <div class="status-toast" id="status-toast">
+        <span class="toast-icon" id="toast-icon">ℹ️</span>
+        <span class="toast-message" id="toast-message">Mensagem</span>
+      </div>
+      
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" id="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p class="loading-text">Processando...</p>
+      </div>
+    </main>
+  </div>
+  
+  <!-- Color Picker Modal -->
+  <div class="color-picker-modal" id="color-picker-modal">
+    <div class="color-picker-content">
+      <div class="color-picker-header">
+        <h2 class="color-picker-title">Escolher Cor do Tema</h2>
+        <button class="color-picker-close" id="color-picker-close">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      
+      <div class="color-options" id="color-options">
+        <!-- Cores serão inseridas via JavaScript -->
+      </div>
+
+      <div class="color-picker-footer">
+        <button class="color-picker-btn secondary" id="color-reset">Redefinir</button>
+        <button class="color-picker-btn primary" id="color-apply">Aplicar</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="utils/storage.js"></script>
+  <script src="utils/pncp-service.js" onload="console.log('pncp-service.js carregado'); if(typeof window !== 'undefined') { window._pncpScriptLoaded = true; }" onerror="console.error('Erro ao carregar pncp-service.js'); if(typeof window !== 'undefined') { window._pncpScriptError = true; }"></script>
+  <script src="popup/popup-window.js"></script>
+</body>
+</html>

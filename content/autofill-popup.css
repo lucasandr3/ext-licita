@@ -1,0 +1,283 @@
+/**
+ * Autofill Popup - Estilos
+ * Estilos para o popup float de autopreenchimento
+ */
+
+#licitaia-autofill-popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 320px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  display: none;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+#licitaia-autofill-popup.visible {
+  display: block;
+}
+
+#licitaia-autofill-popup.minimized {
+  width: 60px;
+  height: 60px;
+}
+
+#licitaia-autofill-popup-header {
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: move;
+}
+
+#licitaia-autofill-popup-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+#licitaia-autofill-popup-controls {
+  display: flex;
+  gap: 8px;
+}
+
+#licitaia-autofill-popup-minimize,
+#licitaia-autofill-popup-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+#licitaia-autofill-popup-minimize:hover,
+#licitaia-autofill-popup-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#licitaia-autofill-popup-content {
+  padding: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+#licitaia-autofill-popup.minimized #licitaia-autofill-popup-content {
+  display: none;
+}
+
+.licitaia-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.licitaia-tile {
+  background: #f9fafb;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.licitaia-tile:hover {
+  border-color: #4A90E2;
+  background: #f0f7ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(74, 144, 226, 0.2);
+}
+
+.licitaia-tile-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.licitaia-tile-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.licitaia-tile-description {
+  font-size: 11px;
+  color: #666;
+  margin: 0;
+}
+
+.licitaia-preview-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.licitaia-preview-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.licitaia-preview-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.licitaia-preview-item {
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.licitaia-preview-item-label {
+  font-weight: 600;
+  color: #666;
+  margin-right: 8px;
+}
+
+.licitaia-preview-item-value {
+  color: #333;
+}
+
+.licitaia-preview-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.licitaia-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.licitaia-btn-primary {
+  background: #4A90E2;
+  color: white;
+}
+
+.licitaia-btn-primary:hover {
+  background: #357ABD;
+}
+
+.licitaia-btn-secondary {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.licitaia-btn-secondary:hover {
+  background: #d1d5db;
+}
+
+.licitaia-status {
+  padding: 12px;
+  background: #f0f7ff;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #666;
+}
+
+.licitaia-status.success {
+  background: #f0fdf4;
+  color: #059669;
+}
+
+.licitaia-status.error {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.licitaia-status.warning {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.licitaia-profile-view {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.licitaia-profile-section {
+  margin-bottom: 12px;
+}
+
+.licitaia-profile-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.licitaia-profile-item {
+  font-size: 12px;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.licitaia-profile-item-label {
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+/* Scrollbar personalizado */
+#licitaia-autofill-popup-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+#licitaia-autofill-popup-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+#licitaia-autofill-popup-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+#licitaia-autofill-popup-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

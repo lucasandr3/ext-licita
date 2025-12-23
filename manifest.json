@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Licita IA",
+  "version": "1.0.0",
+  "description": "Leitor inteligente de editais e autopreenchimento de formulários",
+  
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting"
+  ],
+  
+  "host_permissions": [
+    "https://*.pncp.gov.br/*",
+    "https://*.comprasnet.gov.br/*",
+    "https://*.licitanet.com.br/*",
+    "https://*/*"
+  ],
+  
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.pncp.gov.br/*",
+        "https://*.comprasnet.gov.br/*",
+        "https://*.licitanet.com.br/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/edital-detector.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.pncp.gov.br/*",
+        "https://*.comprasnet.gov.br/*",
+        "https://*.licitanet.com.br/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/form-detector.js",
+        "content/autofill.js",
+        "content/autofill-popup.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  
+  "options_page": "options/options.html",
+  
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*", "utils/*", "popup/*", "libs/*", "content/autofill-popup.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
+

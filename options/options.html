@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações - Licita IA</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header-wrapper">
+      <div>
+        <h1>⚙️ Configurações</h1>
+        <p class="subtitle">Configure sua chave de licença para usar a extensão</p>
+      </div>
+      <button id="theme-toggle" title="Alternar tema">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+    
+    <!-- Licença -->
+    <div class="section">
+      <h2>🔑 Chave de Licença</h2>
+      <form id="license-form">
+        <div class="form-group">
+          <label for="license-key">Chave de Licença:</label>
+          <input type="text" id="license-key" placeholder="Digite sua chave de licença" required>
+          <div class="help-text">
+            Digite a chave de licença fornecida para ativar a extensão.<br>
+            A extensão requer uma licença válida para funcionar.
+          </div>
+        </div>
+        
+        <button type="submit">💾 Ativar Licença</button>
+        
+        <div class="success-message" id="license-success-message">
+          ✅ Licença ativada com sucesso!
+        </div>
+        
+        <div class="error-message" id="license-error-message">
+          ❌ Chave de licença inválida. Verifique e tente novamente.
+        </div>
+      </form>
+    </div>
+    
+    <!-- Status da Licença -->
+    <div class="section">
+      <h2>📊 Status da Licença</h2>
+      <div id="license-status-info">
+        <p><strong>Status:</strong> <span id="license-status">Verificando...</span></p>
+        <p><strong>Válida até:</strong> <span id="license-expires">-</span></p>
+      </div>
+    </div>
+    
+    <!-- Dados da Empresa -->
+    <div class="section" id="autofill-section">
+      <h2>🏢 Dados da Empresa</h2>
+      <p class="subtitle" style="margin-bottom: 24px; margin-top: 0;">Configure os dados da sua empresa para autopreenchimento de formulários</p>
+      
+      <form id="company-form">
+        <h3 class="section-title">Informações Básicas</h3>
+        
+        <div class="form-group">
+          <label for="cnpj">CNPJ:</label>
+          <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0000-00" maxlength="18">
+          <div class="help-text">CNPJ da empresa (será formatado automaticamente)</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="razao-social">Razão Social:</label>
+          <input type="text" id="razao-social" name="razaoSocial" placeholder="Empresa Exemplo LTDA">
+        </div>
+        
+        <div class="form-group">
+          <label for="nome-fantasia">Nome Fantasia:</label>
+          <input type="text" id="nome-fantasia" name="nomeFantasia" placeholder="Exemplo">
+        </div>
+        
+        <h3 class="section-title">📍 Endereço</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="logradouro">Logradouro:</label>
+            <input type="text" id="logradouro" name="logradouro" placeholder="Rua Exemplo">
+          </div>
+          <div class="form-group">
+            <label for="numero">Número:</label>
+            <input type="text" id="numero" name="numero" placeholder="123">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="complemento">Complemento:</label>
+          <input type="text" id="complemento" name="complemento" placeholder="Sala 45">
+        </div>
+        
+        <div class="form-group">
+          <label for="bairro">Bairro:</label>
+          <input type="text" id="bairro" name="bairro" placeholder="Centro">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cidade">Cidade:</label>
+            <input type="text" id="cidade" name="cidade" placeholder="São Paulo">
+          </div>
+          <div class="form-group">
+            <label for="uf">UF:</label>
+            <select id="uf" name="uf">
+              <option value="">Selecione</option>
+              <option value="AC">AC</option>
+              <option value="AL">AL</option>
+              <option value="AP">AP</option>
+              <option value="AM">AM</option>
+              <option value="BA">BA</option>
+              <option value="CE">CE</option>
+              <option value="DF">DF</option>
+              <option value="ES">ES</option>
+              <option value="GO">GO</option>
+              <option value="MA">MA</option>
+              <option value="MT">MT</option>
+              <option value="MS">MS</option>
+              <option value="MG">MG</option>
+              <option value="PA">PA</option>
+              <option value="PB">PB</option>
+              <option value="PR">PR</option>
+              <option value="PE">PE</option>
+              <option value="PI">PI</option>
+              <option value="RJ">RJ</option>
+              <option value="RN">RN</option>
+              <option value="RS">RS</option>
+              <option value="RO">RO</option>
+              <option value="RR">RR</option>
+              <option value="SC">SC</option>
+              <option value="SP">SP</option>
+              <option value="SE">SE</option>
+              <option value="TO">TO</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="cep">CEP:</label>
+          <input type="text" id="cep" name="cep" placeholder="00000-000" maxlength="9">
+          <div class="help-text">CEP (será formatado automaticamente)</div>
+        </div>
+        
+        <h3 class="section-title">👤 Responsável Legal</h3>
+        
+        <div class="form-group">
+          <label for="responsavel-nome">Nome:</label>
+          <input type="text" id="responsavel-nome" name="responsavelNome" placeholder="João Silva">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="responsavel-cpf">CPF:</label>
+            <input type="text" id="responsavel-cpf" name="responsavelCpf" placeholder="000.000.000-00" maxlength="14">
+            <div class="help-text">CPF (será formatado automaticamente)</div>
+          </div>
+          <div class="form-group">
+            <label for="responsavel-cargo">Cargo:</label>
+            <input type="text" id="responsavel-cargo" name="responsavelCargo" placeholder="Diretor">
+          </div>
+        </div>
+        
+        <h3 class="section-title">📞 Contato</h3>
+        
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="contato@exemplo.com">
+        </div>
+        
+        <div class="form-group">
+          <label for="telefone">Telefone:</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" maxlength="15">
+          <div class="help-text">Telefone (será formatado automaticamente)</div>
+        </div>
+        
+        <button type="submit">💾 Salvar Dados da Empresa</button>
+        
+        <div class="success-message" id="company-success-message">
+          ✅ Dados da empresa salvos com sucesso!
+        </div>
+        
+        <div class="error-message" id="company-error-message">
+          ❌ Erro ao salvar dados da empresa
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>

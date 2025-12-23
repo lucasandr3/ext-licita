@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Licita IA</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Estilos customizados para o popup com tiles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      width: 384px;
+      height: 500px;
+      max-height: 600px;
+      overflow: hidden;
+      background: #f9fafb;
+      transition: background-color 0.2s, color 0.2s;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      --primary-color: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #3b82f6;
+      --primary-lighter: #60a5fa;
+    }
+
+    body.dark {
+      background: #181818;
+      color: #f9fafb;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary-color);
+      color: white;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+    }
+
+    body.dark header {
+      background: var(--primary-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: white;
+    }
+
+    body.dark .plan-badge {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    #color-picker-btn,
+    #theme-toggle {
+      padding: 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #color-picker-btn:hover,
+    #theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    body.dark #color-picker-btn,
+    body.dark #theme-toggle {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark #color-picker-btn:hover,
+    body.dark #theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.05);
+    }
+
+    #theme-icon.material-icons,
+    #color-picker-btn .material-icons,
+    #theme-toggle .material-icons {
+      font-size: 20px;
+      line-height: 1;
+      color: white;
+    }
+
+    /* Main Content */
+    main {
+      padding: 16px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .section-title {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    body.dark .section-title {
+      color: #9ca3af;
+    }
+
+    /* Tiles Grid */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tile-card {
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      min-height: 110px;
+      height: 110px;
+      max-height: 110px;
+      outline: none;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    body.dark .tile-card {
+      background: #1f2937;
+      border-color: #374151;
+    }
+
+    .tile-card:hover {
+      border-color: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+      transform: translateY(-2px);
+    }
+
+    body.dark .tile-card:hover {
+      border-color: var(--primary-lighter);
+    }
+
+    .tile-card:focus {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 2px;
+    }
+
+    .tile-icon {
+      font-size: 32px;
+      margin-bottom: 6px;
+      transition: transform 0.2s;
+      color: var(--primary-light);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    body.dark .tile-icon {
+      color: var(--primary-lighter);
+    }
+
+    .tile-card:hover .tile-icon {
+      transform: scale(1.1);
+    }
+
+    .tile-icon.material-icons {
+      font-size: 32px;
+      line-height: 1;
+      width: 32px;
+      height: 32px;
+    }
+
+    .tile-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 2px;
+      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      max-height: 2.4em;
+      width: 100%;
+    }
+
+    body.dark .tile-title {
+      color: #f9fafb;
+    }
+
+    .tile-subtitle {
+      font-size: 10px;
+      color: #6b7280;
+      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      max-height: 2.4em;
+      width: 100%;
+    }
+
+    body.dark .tile-subtitle {
+      color: #9ca3af;
+    }
+
+    /* Footer */
+    footer {
+      padding: 12px 16px;
+      border-top: 1px solid #e5e7eb;
+      background: #f9fafb;
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+
+    body.dark footer {
+      border-color: #2a2a2a;
+      background: #181818;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .footer-license {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-label {
+      color: #6b7280;
+    }
+
+    body.dark .footer-label {
+      color: #9ca3af;
+    }
+
+    .footer-status {
+      font-weight: 600;
+      color: #10b981;
+    }
+
+    .footer-text {
+      color: #6b7280;
+    }
+
+    body.dark .footer-text {
+      color: #9ca3af;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    body.dark ::-webkit-scrollbar-track {
+      background: #1f2937;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 3px;
+    }
+
+    body.dark ::-webkit-scrollbar-thumb {
+      background: #4b5563;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+
+    body.dark ::-webkit-scrollbar-thumb:hover {
+      background: #6b7280;
+    }
+
+    /* Color Picker Modal */
+    .color-picker-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .color-picker-modal.active {
+      display: flex;
+    }
+
+    .color-picker-content {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      width: 320px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      animation: modalSlideIn 0.3s ease-out;
+    }
+
+    body.dark .color-picker-content {
+      background: #2a2a2a;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .color-picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .color-picker-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    body.dark .color-picker-title {
+      color: #f9fafb;
+    }
+
+    .color-picker-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+    }
+
+    .color-picker-close:hover {
+      background: #f3f4f6;
+    }
+
+    body.dark .color-picker-close:hover {
+      background: #374151;
+    }
+
+    .color-picker-close .material-icons {
+      font-size: 20px;
+      color: #6b7280;
+    }
+
+    body.dark .color-picker-close .material-icons {
+      color: #9ca3af;
+    }
+
+    .color-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .color-option {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .color-option:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .color-option.selected {
+      border-color: white;
+      box-shadow: 0 0 0 2px #1f2937;
+      transform: scale(1.05);
+    }
+
+    body.dark .color-option.selected {
+      box-shadow: 0 0 0 2px #f9fafb;
+    }
+
+    .color-option::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      opacity: 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .color-option.selected::after {
+      opacity: 1;
+    }
+
+    .color-picker-footer {
+      display: flex;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    body.dark .color-picker-footer {
+      border-color: #374151;
+    }
+
+    .color-picker-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .color-picker-btn.primary {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .color-picker-btn.primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .color-picker-btn.secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    body.dark .color-picker-btn.secondary {
+      background: #374151;
+      color: #d1d5db;
+    }
+
+    .color-picker-btn.secondary:hover {
+      background: #e5e7eb;
+    }
+
+    body.dark .color-picker-btn.secondary:hover {
+      background: #4b5563;
+    }
+
+    /* License Form Styles */
+    #license-form-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100%;
+      padding: 40px 20px;
+    }
+
+    .license-form-card {
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .license-form-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .license-icon {
+      font-size: 48px;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .license-form-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+
+    body.dark .license-form-title {
+      color: #f9fafb;
+    }
+
+    .license-form-subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+
+    body.dark .license-form-subtitle {
+      color: #9ca3af;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    body.dark .form-group label {
+      color: #d1d5db;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.2s;
+      box-sizing: border-box;
+      background: white;
+      color: #1f2937;
+    }
+
+    body.dark .form-group input {
+      background: #374151;
+      border-color: #4b5563;
+      color: #f9fafb;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    body.dark .form-group input:focus {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    body.dark .help-text {
+      color: #9ca3af;
+    }
+
+    .btn-license-primary {
+      width: 100%;
+      padding: 12px 24px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-license-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-license-primary:active {
+      transform: translateY(0);
+    }
+
+    .license-message {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    body.dark .license-message {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .license-message.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    body.dark .license-message.error {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    .license-message .material-icons {
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div style="display: flex; flex-direction: column; height: 100%;">
+    <!-- Header -->
+    <header style="flex-shrink: 0;">
+      <div class="header-content">
+        <h1>Licita IA</h1>
+        <div class="header-right">
+          <span class="plan-badge" id="plan-badge">Freemium</span>
+          <button 
+            id="color-picker-btn" 
+            title="Escolher cor do tema"
+          >
+            <span class="material-icons">palette</span>
+          </button>
+          <button 
+            id="theme-toggle" 
+            title="Alternar tema"
+          >
+            <span id="theme-icon" class="material-icons">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+      <!-- Formulário de Licença (mostrado quando não licenciado) -->
+      <div id="license-form-container" style="display: none;">
+        <div class="license-form-card">
+          <div class="license-form-header">
+            <span class="material-icons license-icon">vpn_key</span>
+            <h2 class="license-form-title">Ativar Licença</h2>
+            <p class="license-form-subtitle">Digite sua chave de licença para acessar todas as funcionalidades</p>
+          </div>
+          
+          <form id="license-form">
+            <div class="form-group">
+              <label for="license-key-input">Chave de Licença:</label>
+              <input 
+                type="text" 
+                id="license-key-input" 
+                placeholder="LICITAIA-XXXXX-XXXXX-XXXXX" 
+                required
+                autocomplete="off"
+              >
+              <div class="help-text">
+                Digite a chave de licença fornecida para ativar a extensão.
+              </div>
+            </div>
+            
+            <button type="submit" class="btn-license-primary">
+              <span class="material-icons">check_circle</span>
+              Ativar Licença
+            </button>
+            
+            <div class="license-message" id="license-success-message" style="display: none;">
+              <span class="material-icons">check_circle</span>
+              <span>Licença ativada com sucesso!</span>
+            </div>
+            
+            <div class="license-message error" id="license-error-message" style="display: none;">
+              <span class="material-icons">error</span>
+              <span id="license-error-text">Chave de licença inválida.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tiles Grid (mostrado quando licenciado) -->
+      <div class="tiles-grid" id="tiles-grid">
+        <!-- Tile: Analisar Edital -->
+        <button 
+          class="tile-card"
+          data-tool="analyze"
+        >
+          <span class="tile-icon material-icons">description</span>
+          <h3 class="tile-title">Analisar Edital</h3>
+          <p class="tile-subtitle">Upload e análise</p>
+        </button>
+
+        <!-- Tile: Meus Editais -->
+        <button 
+          class="tile-card"
+          data-tool="list"
+        >
+          <span class="tile-icon material-icons">folder_open</span>
+          <h3 class="tile-title">Meus Editais</h3>
+          <p class="tile-subtitle">Ver editais analisados</p>
+        </button>
+
+        <!-- Tile: Autopreenchimento -->
+        <button 
+          class="tile-card"
+          data-tool="autofill"
+        >
+          <span class="tile-icon material-icons">auto_fix_high</span>
+          <h3 class="tile-title">Autopreenchimento</h3>
+          <p class="tile-subtitle">Preencher formulários</p>
+        </button>
+
+        <!-- Tile: Comparador de Preços -->
+        <button 
+          class="tile-card"
+          data-tool="prices"
+        >
+          <span class="tile-icon material-icons">compare_arrows</span>
+          <h3 class="tile-title">Comparador</h3>
+          <p class="tile-subtitle">Banco de preços</p>
+        </button>
+
+        <!-- Tile: Configurações -->
+        <button 
+          class="tile-card"
+          data-tool="options"
+        >
+          <span class="tile-icon material-icons">settings</span>
+          <h3 class="tile-title">Configurações</h3>
+          <p class="tile-subtitle">Ajustar preferências</p>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-license">
+          <span class="footer-label">Status da Licença:</span>
+          <span class="footer-status" id="license-status-display">Verificando...</span>
+        </div>
+        <p class="footer-text">
+          Licita IA v1.0.0
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Color Picker Modal -->
+  <div class="color-picker-modal" id="color-picker-modal">
+    <div class="color-picker-content">
+      <div class="color-picker-header">
+        <h2 class="color-picker-title">Escolher Cor do Tema</h2>
+        <button class="color-picker-close" id="color-picker-close">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      
+      <div class="color-options" id="color-options">
+        <!-- Cores serão inseridas via JavaScript -->
+      </div>
+
+      <div class="color-picker-footer">
+        <button class="color-picker-btn secondary" id="color-reset">Redefinir</button>
+        <button class="color-picker-btn primary" id="color-apply">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
