@@ -26,6 +26,7 @@ const colorPalette = [
 
 // URLs das ferramentas
 const toolUrls = {
+  oportunidades: 'popup-window.html#oportunidades',
   analyze: 'popup-window.html#upload',
   list: 'popup-window.html#list',
   autofill: 'popup-window.html#autofill',
@@ -91,6 +92,12 @@ document.addEventListener('DOMContentLoaded', () => {
  * Inicializa o popup
  */
 async function initialize() {
+  // Verifica primeiro uso e abre onboarding
+  const firstUse = await checkFirstUse();
+  if (firstUse) {
+    return; // Para execução, onboarding foi aberto
+  }
+  
   // Carrega tema salvo
   await loadTheme();
   
@@ -108,6 +115,27 @@ async function initialize() {
   
   // Carrega informações do usuário
   await loadUserInfo();
+}
+
+/**
+ * Verifica se é primeiro uso e abre onboarding
+ * Retorna true se é primeiro uso (e popup deve parar)
+ */
+async function checkFirstUse() {
+  const { onboardingCompleted } = await chrome.storage.local.get(['onboardingCompleted']);
+  
+  if (!onboardingCompleted) {
+    // Abre onboarding em nova aba
+    const url = chrome.runtime.getURL('onboarding/onboarding.html');
+    await chrome.tabs.create({ url, active: true });
+    
+    // Fecha o popup
+    window.close();
+    
+    return true;
+  }
+  
+  return false;
 }
 
 /**
@@ -223,7 +251,7 @@ async function saveTheme(theme) {
  */
 async function openTool(tool) {
   // Verifica licença para ferramentas que requerem API
-  const requiresLicense = ['analyze', 'list', 'prices'];
+  const requiresLicense = ['oportunidades', 'analyze', 'list', 'prices'];
   if (requiresLicense.includes(tool)) {
     const result = await chrome.storage.local.get(['licenseValid', 'licenseExpires']);
     const isLicenseValid = result.licenseValid || false;
@@ -546,6 +574,22 @@ function showLicenseError(message) {
   if (elements.licenseErrorMessage && elements.licenseErrorText) {
     elements.licenseErrorText.textContent = message;
     elements.licenseErrorMessage.style.display = 'flex';
+  }
+}
+
+/**
+ * Verifica se é primeiro uso e abre onboarding
+ */
+async function checkFirstUse() {
+  const { onboardingCompleted } = await chrome.storage.local.get(['onboardingCompleted']);
+  
+  if (!onboardingCompleted) {
+    // Abre onboarding em nova aba
+    const url = chrome.runtime.getURL('onboarding/onboarding.html');
+    await chrome.tabs.create({ url, active: true });
+    
+    // Fecha o popup
+    window.close();
   }
 }
 

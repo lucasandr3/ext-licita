@@ -7,11 +7,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="popup/popup-window.css">
+  <link rel="stylesheet" href="components/empty-state.css">
+  <link rel="stylesheet" href="components/toast.css">
+  <link rel="stylesheet" href="components/skeleton.css">
+  <link rel="stylesheet" href="components/micro-animations.css">
 </head>
 <body>
   <div class="app-layout">
     <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegação principal">
       <div class="sidebar-header">
         <div class="sidebar-logo">
           <span class="logo-icon material-icons">description</span>
@@ -414,12 +418,12 @@
                   placeholder="Ex: Quais documentos são necessários? Qual o prazo de entrega?"
                   rows="3"
                 ></textarea>
-                <button class="btn btn-primary" id="ask-btn">
-                  <span class="btn-icon material-icons">help_outline</span>
+                <button class="btn btn-primary" id="ask-btn" aria-label="Enviar pergunta sobre o edital">
+                  <span class="btn-icon material-icons" aria-hidden="true">help_outline</span>
                   Perguntar
                 </button>
               </div>
-              <div class="answer-box" id="answer-box" style="display: none;">
+              <div class="answer-box" id="answer-box" style="display: none;" role="region" aria-label="Resposta da pergunta" aria-live="polite">
                 <div class="answer-label">Resposta:</div>
                 <div class="answer-content" id="answer-content"></div>
               </div>
@@ -430,9 +434,9 @@
         <!-- Editais List View -->
         <section class="view-section" id="list-view" style="display: none;">
           <div class="list-controls">
-            <div class="search-box">
-              <span class="search-icon material-icons">search</span>
-              <input type="text" id="search-input" placeholder="Buscar editais..." class="search-input">
+              <div class="search-box" role="search">
+              <span class="search-icon material-icons" aria-hidden="true">search</span>
+              <input type="text" id="search-input" placeholder="Buscar editais..." class="search-input" aria-label="Buscar editais">
             </div>
             <div class="filter-controls">
               <select id="filter-modalidade" class="filter-select">
@@ -455,14 +459,45 @@
                 <option value="valor-desc">Valor (Maior)</option>
                 <option value="valor-asc">Valor (Menor)</option>
               </select>
-              <button class="btn btn-sm btn-secondary" id="refresh-list-btn">
-                <span class="material-icons">refresh</span> Atualizar
+                <button class="btn btn-sm btn-secondary" id="refresh-list-btn" aria-label="Atualizar lista de editais">
+                <span class="material-icons" aria-hidden="true">refresh</span> Atualizar
               </button>
             </div>
           </div>
           
           <div class="editais-grid" id="editais-grid">
-            <div class="loading-state">Carregando editais...</div>
+            <!-- Loading State -->
+            <div class="loading-state" style="display: none;">Carregando editais...</div>
+            
+            <!-- Empty State -->
+            <div class="empty-state empty-state-list" id="empty-editais" style="display: none;">
+              <span class="empty-state-icon material-icons">folder_open</span>
+              <h3 class="empty-state-title">Nenhum edital analisado ainda</h3>
+              <p class="empty-state-description">
+                Comece fazendo upload de um edital para análise ou busque oportunidades no PNCP
+              </p>
+              <div class="empty-state-cards">
+                <div class="preview-card">
+                  <div class="preview-icon">📄</div>
+                  <div class="preview-text">Resumo executivo</div>
+                </div>
+                <div class="preview-card">
+                  <div class="preview-icon">📋</div>
+                  <div class="preview-text">Documentos</div>
+                </div>
+                <div class="preview-card">
+                  <div class="preview-icon">⚠️</div>
+                  <div class="preview-text">Alertas</div>
+                </div>
+              </div>
+              <button class="btn btn-primary empty-state-cta" onclick="switchView('upload')">
+                <span class="material-icons">upload_file</span>
+                Analisar Primeiro Edital
+              </button>
+              <p class="empty-state-secondary">
+                Ou busque <a href="#" onclick="switchView('oportunidades'); return false;">oportunidades no PNCP</a>
+              </p>
+            </div>
           </div>
         </section>
         
@@ -881,8 +916,17 @@
     </div>
   </div>
   
+  <!-- Skip Link para Acessibilidade -->
+  <a href="#main-content" class="skip-link">Pular para conteúdo principal</a>
+
   <script src="utils/storage.js"></script>
+  <script src="components/toast.js"></script>
+  <script src="utils/keyboard-nav.js"></script>
   <script src="utils/pncp-service.js" onload="console.log('pncp-service.js carregado'); if(typeof window !== 'undefined') { window._pncpScriptLoaded = true; }" onerror="console.error('Erro ao carregar pncp-service.js'); if(typeof window !== 'undefined') { window._pncpScriptError = true; }"></script>
   <script src="popup/popup-window.js"></script>
+  
+  <!-- Screen Reader Announcer -->
+  <div id="sr-announcer-polite" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-announcer-assertive" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
 </body>
 </html>

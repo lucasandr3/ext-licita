@@ -40,18 +40,18 @@
       color: #f9fafb;
     }
 
-    /* Header */
+    /* Header - Refinado */
     header {
       background: var(--primary-color);
       color: white;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: var(--space-4);
+      border-bottom: var(--border-width) solid rgba(0, 0, 0, 0.1);
       flex-shrink: 0;
     }
 
     body.dark header {
       background: var(--primary-color);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      border-bottom-color: rgba(0, 0, 0, 0.2);
     }
 
     .header-content {
@@ -61,49 +61,58 @@
     }
 
     h1 {
-      font-size: 20px;
-      font-weight: 700;
+      font-size: var(--font-lg);
+      font-weight: var(--font-weight-bold);
       margin: 0;
+      letter-spacing: -0.02em;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2);
     }
 
     .plan-badge {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 6px 14px;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--border-radius-full);
+      font-size: var(--font-xs);
+      font-weight: var(--font-weight-semibold);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.03em;
       color: white;
     }
 
     body.dark .plan-badge {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.12);
     }
 
     #color-picker-btn,
     #theme-toggle {
-      padding: 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.15);
+      padding: var(--space-2);
+      border-radius: var(--border-radius-md);
+      background: rgba(255, 255, 255, 0.12);
       border: none;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color var(--transition-fast), 
+                  transform var(--transition-fast);
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 32px;
+      height: 32px;
     }
 
     #color-picker-btn:hover,
     #theme-toggle:hover {
-      background: rgba(255, 255, 255, 0.3);
-      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    #color-picker-btn:active,
+    #theme-toggle:active {
+      transform: translateY(0);
     }
 
     body.dark #color-picker-btn,
@@ -114,7 +123,6 @@
     body.dark #color-picker-btn:hover,
     body.dark #theme-toggle:hover {
       background: rgba(255, 255, 255, 0.15);
-      transform: scale(1.05);
     }
 
     #theme-icon.material-icons,
@@ -125,9 +133,9 @@
       color: white;
     }
 
-    /* Main Content */
+    /* Main Content - Refinado */
     main {
-      padding: 16px 12px;
+      padding: 0;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -136,70 +144,85 @@
     }
 
     .section-title {
-      font-size: 14px;
-      color: #6b7280;
-      margin-bottom: 12px;
+      font-size: var(--font-sm);
+      color: var(--text-tertiary);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: var(--space-3);
+      padding: var(--space-3) var(--space-4) 0;
     }
 
     body.dark .section-title {
-      color: #9ca3af;
+      color: var(--text-tertiary);
     }
 
-    /* Tiles Grid */
+    /* Tiles List - Vertical Layout (Refinado) */
     .tiles-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 0;
     }
 
     .tile-card {
-      background: white;
-      border: 2px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 12px 8px;
+      background: var(--bg-primary);
+      border: none;
+      border-bottom: var(--border-width) solid var(--border-color-light);
+      border-radius: 0;
+      padding: var(--space-4);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color var(--transition-fast), 
+                  transform var(--transition-fast);
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
       justify-content: flex-start;
-      text-align: center;
-      min-height: 110px;
-      height: 110px;
-      max-height: 110px;
+      text-align: left;
+      min-height: auto;
+      height: auto;
+      max-height: none;
       outline: none;
       box-sizing: border-box;
-      overflow: hidden;
+      overflow: visible;
+    }
+
+    .tile-card:first-child {
+      border-top: var(--border-width) solid var(--border-color-light);
     }
 
     body.dark .tile-card {
-      background: #1f2937;
-      border-color: #374151;
+      background: var(--bg-primary);
+      border-color: var(--border-color-light);
     }
 
     .tile-card:hover {
-      border-color: var(--primary-light);
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
-      transform: translateY(-2px);
+      background: var(--bg-secondary);
+      transform: translateX(2px);
     }
 
     body.dark .tile-card:hover {
-      border-color: var(--primary-lighter);
+      background: var(--bg-secondary);
+    }
+
+    .tile-card:active {
+      transform: translateX(0);
     }
 
     .tile-card:focus {
       outline: 2px solid var(--primary-light);
-      outline-offset: 2px;
+      outline-offset: -2px;
     }
 
     .tile-icon {
-      font-size: 32px;
-      margin-bottom: 6px;
-      transition: transform 0.2s;
-      color: var(--primary-light);
+      font-size: 24px;
+      margin-right: var(--space-3);
+      margin-bottom: 0;
+      transition: transform var(--transition-fast);
+      color: var(--primary-color);
       display: block;
       flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      line-height: 1;
     }
 
     body.dark .tile-icon {
@@ -207,128 +230,127 @@
     }
 
     .tile-card:hover .tile-icon {
-      transform: scale(1.1);
+      transform: scale(1.05);
     }
 
     .tile-icon.material-icons {
-      font-size: 32px;
-      line-height: 1;
-      width: 32px;
-      height: 32px;
+      font-size: 24px;
+    }
+
+    .tile-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      flex: 1;
+      min-width: 0;
     }
 
     .tile-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: #1f2937;
-      margin-bottom: 2px;
-      line-height: 1.2;
+      font-size: var(--font-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      margin-bottom: 0;
+      line-height: var(--line-height-tight);
       overflow: hidden;
       text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      max-height: 2.4em;
-      width: 100%;
+      white-space: nowrap;
     }
 
     body.dark .tile-title {
-      color: #f9fafb;
+      color: var(--text-primary);
     }
 
     .tile-subtitle {
-      font-size: 10px;
-      color: #6b7280;
-      line-height: 1.2;
+      font-size: var(--font-xs);
+      color: var(--text-tertiary);
+      line-height: var(--line-height-base);
       overflow: hidden;
       text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      max-height: 2.4em;
-      width: 100%;
+      white-space: nowrap;
     }
 
     body.dark .tile-subtitle {
-      color: #9ca3af;
+      color: var(--text-tertiary);
     }
 
-    /* Footer */
+    /* Footer - Refinado */
     footer {
-      padding: 12px 16px;
-      border-top: 1px solid #e5e7eb;
-      background: #f9fafb;
+      padding: var(--space-3) var(--space-4);
+      border-top: var(--border-width) solid var(--border-color-light);
+      background: var(--bg-secondary);
       margin-top: auto;
       flex-shrink: 0;
     }
 
     body.dark footer {
-      border-color: #2a2a2a;
-      background: #181818;
+      border-color: var(--border-color-light);
+      background: var(--bg-secondary);
     }
 
     .footer-content {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: var(--font-xs);
     }
 
     .footer-license {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2);
     }
 
     .footer-label {
-      color: #6b7280;
+      color: var(--text-tertiary);
+      font-weight: var(--font-weight-medium);
     }
 
     body.dark .footer-label {
-      color: #9ca3af;
+      color: var(--text-tertiary);
     }
 
     .footer-status {
-      font-weight: 600;
-      color: #10b981;
+      font-weight: var(--font-weight-semibold);
+      color: var(--success);
     }
 
     .footer-text {
-      color: #6b7280;
+      color: var(--text-tertiary);
+      font-weight: var(--font-weight-medium);
     }
 
     body.dark .footer-text {
-      color: #9ca3af;
+      color: var(--text-tertiary);
     }
 
-    /* Scrollbar */
+    /* Scrollbar - Refinado */
     ::-webkit-scrollbar {
-      width: 6px;
+      width: 4px;
     }
 
     ::-webkit-scrollbar-track {
-      background: #f1f1f1;
+      background: transparent;
     }
 
     body.dark ::-webkit-scrollbar-track {
-      background: #1f2937;
+      background: transparent;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #c1c1c1;
-      border-radius: 3px;
+      background: var(--neutral-300);
+      border-radius: 2px;
     }
 
     body.dark ::-webkit-scrollbar-thumb {
-      background: #4b5563;
+      background: var(--neutral-400);
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: #a8a8a8;
+      background: var(--neutral-400);
     }
 
     body.dark ::-webkit-scrollbar-thumb:hover {
-      background: #6b7280;
+      background: var(--neutral-500);
     }
 
     /* Color Picker Modal */
@@ -749,56 +771,84 @@
         </div>
       </div>
 
-      <!-- Tiles Grid (mostrado quando licenciado) -->
+      <!-- Tiles List - Vertical Layout (mostrado quando licenciado) -->
       <div class="tiles-grid" id="tiles-grid">
+        <!-- Tile: Buscar Oportunidades -->
+        <button 
+          class="tile-card"
+          data-tool="oportunidades"
+          aria-label="Buscar oportunidades no PNCP"
+        >
+          <span class="tile-icon material-icons" aria-hidden="true">search</span>
+          <div class="tile-content">
+            <h3 class="tile-title">Buscar Oportunidades</h3>
+            <p class="tile-subtitle">Encontre processos no PNCP</p>
+          </div>
+        </button>
+
         <!-- Tile: Analisar Edital -->
         <button 
           class="tile-card"
           data-tool="analyze"
+          aria-label="Analisar edital com upload de arquivo"
         >
-          <span class="tile-icon material-icons">description</span>
-          <h3 class="tile-title">Analisar Edital</h3>
-          <p class="tile-subtitle">Upload e análise</p>
+          <span class="tile-icon material-icons" aria-hidden="true">description</span>
+          <div class="tile-content">
+            <h3 class="tile-title">Analisar Edital</h3>
+            <p class="tile-subtitle">Upload e análise com IA</p>
+          </div>
         </button>
 
         <!-- Tile: Meus Editais -->
         <button 
           class="tile-card"
           data-tool="list"
+          aria-label="Ver lista de editais analisados"
         >
-          <span class="tile-icon material-icons">folder_open</span>
-          <h3 class="tile-title">Meus Editais</h3>
-          <p class="tile-subtitle">Ver editais analisados</p>
+          <span class="tile-icon material-icons" aria-hidden="true">folder_open</span>
+          <div class="tile-content">
+            <h3 class="tile-title">Meus Editais</h3>
+            <p class="tile-subtitle">Ver editais analisados</p>
+          </div>
         </button>
 
         <!-- Tile: Autopreenchimento -->
         <button 
           class="tile-card"
           data-tool="autofill"
+          aria-label="Configurar autopreenchimento de formulários"
         >
-          <span class="tile-icon material-icons">auto_fix_high</span>
-          <h3 class="tile-title">Autopreenchimento</h3>
-          <p class="tile-subtitle">Preencher formulários</p>
+          <span class="tile-icon material-icons" aria-hidden="true">auto_fix_high</span>
+          <div class="tile-content">
+            <h3 class="tile-title">Autopreenchimento</h3>
+            <p class="tile-subtitle">Preencher formulários rápido</p>
+          </div>
         </button>
 
         <!-- Tile: Comparador de Preços -->
         <button 
           class="tile-card"
           data-tool="prices"
+          aria-label="Comparar preços no banco PNCP"
         >
-          <span class="tile-icon material-icons">compare_arrows</span>
-          <h3 class="tile-title">Comparador</h3>
-          <p class="tile-subtitle">Banco de preços</p>
+          <span class="tile-icon material-icons" aria-hidden="true">compare_arrows</span>
+          <div class="tile-content">
+            <h3 class="tile-title">Comparador de Preços</h3>
+            <p class="tile-subtitle">Banco de preços PNCP</p>
+          </div>
         </button>
 
         <!-- Tile: Configurações -->
         <button 
           class="tile-card"
           data-tool="options"
+          aria-label="Abrir configurações da extensão"
         >
-          <span class="tile-icon material-icons">settings</span>
-          <h3 class="tile-title">Configurações</h3>
-          <p class="tile-subtitle">Ajustar preferências</p>
+          <span class="tile-icon material-icons" aria-hidden="true">settings</span>
+          <div class="tile-content">
+            <h3 class="tile-title">Configurações</h3>
+            <p class="tile-subtitle">Licença e preferências</p>
+          </div>
         </button>
       </div>
 

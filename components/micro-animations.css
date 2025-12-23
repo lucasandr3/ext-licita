@@ -1,0 +1,306 @@
+/* ============================================
+   Micro-Animations - LicitaIA
+   UI/UX Refinement - Polish & Delight
+   ============================================ */
+
+/* ===== RIPPLE EFFECT ===== */
+.btn, .icon-btn, .nav-item, .tile-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: ripple-animation 600ms ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ===== STAGGER ANIMATIONS ===== */
+
+/* Entrada de lista com stagger */
+.edital-card,
+.stat-card {
+  opacity: 0;
+  animation: fadeInUp 300ms ease-out forwards;
+}
+
+.edital-card:nth-child(1) { animation-delay: 0ms; }
+.edital-card:nth-child(2) { animation-delay: 50ms; }
+.edital-card:nth-child(3) { animation-delay: 100ms; }
+.edital-card:nth-child(4) { animation-delay: 150ms; }
+.edital-card:nth-child(5) { animation-delay: 200ms; }
+.edital-card:nth-child(6) { animation-delay: 250ms; }
+.edital-card:nth-child(7) { animation-delay: 300ms; }
+.edital-card:nth-child(8) { animation-delay: 350ms; }
+
+.stat-card:nth-child(1) { animation-delay: 0ms; }
+.stat-card:nth-child(2) { animation-delay: 75ms; }
+.stat-card:nth-child(3) { animation-delay: 150ms; }
+.stat-card:nth-child(4) { animation-delay: 225ms; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tiles no popup com stagger */
+.tile-card {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+.tile-card:nth-child(1) { animation-delay: 0ms; }
+.tile-card:nth-child(2) { animation-delay: 40ms; }
+.tile-card:nth-child(3) { animation-delay: 80ms; }
+.tile-card:nth-child(4) { animation-delay: 120ms; }
+.tile-card:nth-child(5) { animation-delay: 160ms; }
+.tile-card:nth-child(6) { animation-delay: 200ms; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== SPRING ANIMATIONS ===== */
+
+/* Botões com spring effect */
+.btn:active,
+.icon-btn:active {
+  animation: spring 300ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes spring {
+  0% { transform: scale(0.95); }
+  60% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* ===== HOVER LIFT ===== */
+
+/* Cards levantam sutilmente no hover */
+.edital-card,
+.stat-card,
+.result-card,
+.tile-card {
+  transition: transform var(--transition-fast), 
+              box-shadow var(--transition-fast),
+              border-color var(--transition-fast);
+}
+
+.edital-card:hover,
+.stat-card:hover,
+.result-card:hover {
+  transform: translateY(-2px);
+}
+
+.tile-card:hover {
+  transform: translateX(2px);
+}
+
+/* ===== ICON ANIMATIONS ===== */
+
+/* Ícones rotacionam no hover */
+.nav-item:hover .nav-icon,
+.btn:hover .btn-icon {
+  animation: icon-wiggle 400ms ease-in-out;
+}
+
+@keyframes icon-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+/* Ícones de refresh giram ao clicar */
+#refresh-list-btn:active .material-icons {
+  animation: spin 600ms ease-in-out;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== BADGE PULSE ===== */
+
+/* Badges pulsam para chamar atenção */
+.badge.new,
+.badge.urgent {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { 
+    transform: scale(1); 
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% { 
+    transform: scale(1.05); 
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0);
+  }
+}
+
+/* ===== SUCCESS CHECKMARK ===== */
+
+/* Checkmark animado ao completar ação */
+.success-checkmark {
+  animation: success-scale 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes success-scale {
+  0% { 
+    transform: scale(0) rotate(45deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(45deg);
+    opacity: 1;
+  }
+  100% { 
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* ===== LOADING SPINNER ===== */
+
+/* Spinner mais suave */
+.spinner,
+.loading-spinner {
+  animation: spinner-rotate 1s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== SHAKE ON ERROR ===== */
+
+/* Shake em inputs com erro */
+.form-group.error input,
+.form-group.error select {
+  animation: shake 400ms ease-in-out;
+  border-color: var(--danger);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* ===== MODAL ANIMATIONS ===== */
+
+/* Modais entram com backdrop blur */
+.modal,
+.color-picker-modal {
+  animation: modal-fade-in 300ms ease-out;
+}
+
+.modal-content,
+.color-picker-content {
+  animation: modal-slide-up 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+}
+
+@keyframes modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== PROGRESS BAR ANIMATIONS ===== */
+
+/* Progress bar com easing */
+.progress-fill,
+.upload-progress-fill {
+  transition: width 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== TOOLTIP ANIMATIONS ===== */
+
+/* Tooltips aparecem suavemente */
+[data-tooltip]:hover::after {
+  animation: tooltip-fade-in 200ms ease-out;
+}
+
+@keyframes tooltip-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== NÚMERO COUNT UP ===== */
+
+/* Números animam ao carregar */
+.stat-value,
+.count-up {
+  animation: count-up-scale 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes count-up-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== DISABLE ANIMATIONS ON PREFERS-REDUCED-MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

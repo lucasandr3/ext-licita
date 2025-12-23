@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bem-vindo ao LicitaIA</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="onboarding-container">
+    <!-- Progress Indicator -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="progress-steps">
+      <div class="progress-step active" data-step="1">
+        <div class="step-number">1</div>
+        <div class="step-label">Boas-vindas</div>
+      </div>
+      <div class="progress-step" data-step="2">
+        <div class="step-number">2</div>
+        <div class="step-label">Licença</div>
+      </div>
+      <div class="progress-step" data-step="3">
+        <div class="step-number">3</div>
+        <div class="step-label">Configuração</div>
+      </div>
+      <div class="progress-step" data-step="4">
+        <div class="step-number">4</div>
+        <div class="step-label">Funcionalidades</div>
+      </div>
+    </div>
+
+    <!-- Wizard Container -->
+    <div class="wizard-content">
+      
+      <!-- Step 1: Boas-vindas -->
+      <div class="wizard-step active" data-step="1">
+        <div class="step-content">
+          <div class="step-illustration">
+            <span class="material-icons illustration-icon">description</span>
+          </div>
+          
+          <h1 class="step-title">Bem-vindo ao LicitaIA</h1>
+          <p class="step-description">
+            Automatize sua busca por licitações públicas com inteligência artificial. 
+            Economize tempo, encontre mais oportunidades e aumente suas chances de sucesso.
+          </p>
+
+          <div class="features-highlight">
+            <div class="feature-item">
+              <span class="material-icons feature-icon">search</span>
+              <span>Busca Inteligente</span>
+            </div>
+            <div class="feature-item">
+              <span class="material-icons feature-icon">auto_awesome</span>
+              <span>Análise com IA</span>
+            </div>
+            <div class="feature-item">
+              <span class="material-icons feature-icon">speed</span>
+              <span>Economia de Tempo</span>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button class="btn btn-primary btn-large" id="btn-start">
+              Começar
+              <span class="material-icons">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Ativação de Licença -->
+      <div class="wizard-step" data-step="2">
+        <div class="step-content">
+          <div class="step-illustration">
+            <span class="material-icons illustration-icon">vpn_key</span>
+          </div>
+          
+          <h2 class="step-title">Ative sua Licença</h2>
+          <p class="step-description">
+            Digite sua chave de licença para acessar todas as funcionalidades da extensão
+          </p>
+
+          <form id="license-form-onboarding" class="onboarding-form">
+            <div class="form-group">
+              <label for="license-key-onboarding">Chave de Licença</label>
+              <input 
+                type="text" 
+                id="license-key-onboarding" 
+                placeholder="LICITAIA-XXXXX-XXXXX-XXXXX"
+                aria-label="Chave de licença"
+                autocomplete="off"
+              >
+              <div class="help-text">
+                Você recebeu a chave por email após o cadastro
+              </div>
+            </div>
+
+            <div class="alert alert-error" id="license-error" style="display: none;">
+              <span class="material-icons">error</span>
+              <span id="license-error-text">Chave de licença inválida</span>
+            </div>
+
+            <div class="alert alert-success" id="license-success" style="display: none;">
+              <span class="material-icons">check_circle</span>
+              <span>Licença ativada com sucesso!</span>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn btn-outline" id="btn-back-step2">
+                <span class="material-icons">arrow_back</span>
+                Voltar
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Ativar Licença
+                <span class="material-icons">check</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="skip-link">
+            <a href="#" id="link-skip-license">
+              Configurar depois →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Configuração Rápida -->
+      <div class="wizard-step" data-step="3">
+        <div class="step-content">
+          <div class="step-illustration">
+            <span class="material-icons illustration-icon">business</span>
+          </div>
+          
+          <h2 class="step-title">Configure seus Dados</h2>
+          <p class="step-description">
+            Preencha os dados básicos da sua empresa para autopreenchimento de formulários
+          </p>
+
+          <form id="company-form-onboarding" class="onboarding-form">
+            <div class="form-group">
+              <label for="cnpj-onboarding">CNPJ</label>
+              <input 
+                type="text" 
+                id="cnpj-onboarding" 
+                placeholder="00.000.000/0000-00"
+                maxlength="18"
+                aria-label="CNPJ da empresa"
+              >
+              <div class="help-text">
+                Buscaremos os dados automaticamente
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email-onboarding">Email</label>
+              <input 
+                type="email" 
+                id="email-onboarding" 
+                placeholder="contato@suaempresa.com.br"
+                aria-label="Email de contato"
+              >
+            </div>
+
+            <div class="alert alert-success" id="company-success" style="display: none;">
+              <span class="material-icons">check_circle</span>
+              <span>Dados salvos com sucesso!</span>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn btn-outline" id="btn-back-step3">
+                <span class="material-icons">arrow_back</span>
+                Voltar
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Salvar e Continuar
+                <span class="material-icons">arrow_forward</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="skip-link">
+            <a href="#" id="link-skip-company">
+              Configurar depois →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Tour de Funcionalidades -->
+      <div class="wizard-step" data-step="4">
+        <div class="step-content">
+          <div class="step-illustration">
+            <span class="material-icons illustration-icon">explore</span>
+          </div>
+          
+          <h2 class="step-title">Explore as Funcionalidades</h2>
+          <p class="step-description">
+            Descubra tudo que o LicitaIA pode fazer por você
+          </p>
+
+          <div class="features-list">
+            <div class="feature-card">
+              <div class="feature-card-icon">
+                <span class="material-icons">search</span>
+              </div>
+              <div class="feature-card-content">
+                <h3>Buscar Oportunidades</h3>
+                <p>Encontre processos no PNCP com filtros avançados e alertas automáticos</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-card-icon">
+                <span class="material-icons">description</span>
+              </div>
+              <div class="feature-card-content">
+                <h3>Analisar Editais</h3>
+                <p>Upload de PDF ou Word e análise automática com IA de documentos, prazos e riscos</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-card-icon">
+                <span class="material-icons">auto_fix_high</span>
+              </div>
+              <div class="feature-card-content">
+                <h3>Autopreenchimento</h3>
+                <p>Preencha formulários automaticamente com os dados da sua empresa</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-card-icon">
+                <span class="material-icons">compare_arrows</span>
+              </div>
+              <div class="feature-card-content">
+                <h3>Comparador de Preços</h3>
+                <p>Consulte histórico de preços de processos homologados no PNCP</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button class="btn btn-primary btn-large" id="btn-finish">
+              <span class="material-icons">check_circle</span>
+              Começar a Usar
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../utils/storage.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>
+

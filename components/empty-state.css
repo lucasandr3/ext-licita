@@ -1,0 +1,173 @@
+/* ============================================
+   Empty State Component - LicitaIA
+   UI/UX Refinement - Engaging Empty States
+   ============================================ */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8, 64px) var(--space-6, 32px);
+  text-align: center;
+  min-height: 400px;
+}
+
+.empty-state-icon {
+  font-size: 80px !important;
+  margin-bottom: var(--space-5, 24px);
+  opacity: 0.3;
+  color: var(--text-tertiary, #6B7280);
+}
+
+.empty-state-title {
+  font-size: var(--font-xl, 24px);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--text-primary, #1F2937);
+  margin-bottom: var(--space-3, 12px);
+  letter-spacing: -0.01em;
+}
+
+.empty-state-description {
+  font-size: var(--font-base, 15px);
+  color: var(--text-secondary, #4B5563);
+  max-width: 400px;
+  margin-bottom: var(--space-5, 24px);
+  line-height: var(--line-height-relaxed, 1.7);
+}
+
+.empty-state-cta {
+  margin-top: var(--space-4, 16px);
+}
+
+.empty-state-secondary {
+  margin-top: var(--space-3, 12px);
+  font-size: var(--font-sm, 13px);
+  color: var(--text-tertiary, #6B7280);
+}
+
+.empty-state-secondary a {
+  color: var(--primary-color, #2563eb);
+  text-decoration: none;
+  font-weight: var(--font-weight-medium, 500);
+  transition: color var(--transition-fast, 150ms);
+}
+
+.empty-state-secondary a:hover {
+  color: var(--primary-dark, #1d4ed8);
+  text-decoration: underline;
+}
+
+/* Preview Cards - Mostra o que virá */
+.empty-state-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-3, 12px);
+  margin: var(--space-5, 24px) 0;
+  max-width: 500px;
+  width: 100%;
+}
+
+.preview-card {
+  background: var(--bg-tertiary, #F9FAFB);
+  border: var(--border-width, 1px) solid var(--border-color-light, rgba(0, 0, 0, 0.08));
+  border-radius: var(--border-radius-md, 8px);
+  padding: var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  opacity: 0.6;
+}
+
+.preview-icon {
+  font-size: 32px;
+}
+
+.preview-text {
+  font-size: var(--font-xs, 11px);
+  color: var(--text-secondary, #4B5563);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+/* Dark Mode */
+body.dark .empty-state-icon {
+  color: var(--text-tertiary, #9CA3AF);
+}
+
+body.dark .empty-state-title {
+  color: var(--text-primary, #F9FAFB);
+}
+
+body.dark .empty-state-description {
+  color: var(--text-secondary, #D1D5DB);
+}
+
+body.dark .empty-state-secondary {
+  color: var(--text-tertiary, #9CA3AF);
+}
+
+body.dark .preview-card {
+  background: var(--bg-tertiary, #252525);
+  border-color: var(--border-color-light, rgba(255, 255, 255, 0.08));
+}
+
+body.dark .preview-text {
+  color: var(--text-secondary, #D1D5DB);
+}
+
+/* Variações de Empty States */
+.empty-state-dashboard {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.02) 0%, rgba(96, 165, 250, 0.02) 100%);
+  border-radius: var(--border-radius-lg, 12px);
+  border: var(--border-width, 1px) dashed var(--border-color-medium, rgba(0, 0, 0, 0.12));
+}
+
+.empty-state-search {
+  padding: var(--space-7, 48px) var(--space-6, 32px);
+}
+
+.empty-state-list {
+  min-height: 300px;
+}
+
+/* Animação de entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.empty-state {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .empty-state {
+    padding: var(--space-6, 32px) var(--space-4, 16px);
+    min-height: 300px;
+  }
+
+  .empty-state-icon {
+    font-size: 64px !important;
+  }
+
+  .empty-state-title {
+    font-size: var(--font-lg, 18px);
+  }
+
+  .empty-state-description {
+    font-size: var(--font-sm, 13px);
+  }
+
+  .empty-state-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
